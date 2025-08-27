@@ -18,7 +18,7 @@ const NavBar = () => {
         <div className="hidden md:flex space-x-10 text-lg">
           <a href="#" className="hover:text-[#ffa04d]">Furniture</a>
           <a href="#" className="hover:text-[#ffa04d]">Shop</a>
-          <a href="#About-Us" className="hover:text-[#ffa04d]">About Us</a>
+          <a href="#" className="hover:text-[#ffa04d]">About Us</a>
           <a href="#" className="hover:text-[#ffa04d]">Contact</a>
         </div>
 
