@@ -8,21 +8,17 @@ import {
   CardContent,
   Avatar,
   Rating,
-  Stack,
-  Grid,
 } from "@mui/material";
 
-// Simple testimonial type
 export type Testimonial = {
   id: string;
   name: string;
   role?: string;
   avatar?: string;
-  rating: number; // 1..5
+  rating: number;
   comment: string;
 };
 
-// Demo seed data
 const SEED: Testimonial[] = [
   {
     id: "t1",
@@ -30,8 +26,7 @@ const SEED: Testimonial[] = [
     role: "Product Manager",
     avatar: "https://i.pravatar.cc/100?img=1",
     rating: 5,
-    comment:
-      "Exceptional experience. The team shipped fast and listened well.",
+    comment: "Exceptional experience. The team shipped fast and listened well.",
   },
   {
     id: "t2",
@@ -39,8 +34,7 @@ const SEED: Testimonial[] = [
     role: "Frontend Engineer",
     avatar: "https://i.pravatar.cc/100?img=17",
     rating: 4,
-    comment:
-      "Clean components and easy integration with our Next.js app.",
+    comment: "Clean components and easy integration with our Next.js app.",
   },
   {
     id: "t3",
@@ -58,12 +52,7 @@ export default function CustomerFeedbackSectionSimple() {
     <Box component="section" sx={{ py: { xs: 6, md: 10 } }}>
       <Container maxWidth="lg">
         {/* Title */}
-        <Typography
-          variant="h3"
-          align="center"
-          fontWeight={700}
-          gutterBottom
-        >
+        <Typography variant="h3" align="center" fontWeight={700} gutterBottom>
           What Our Customers Say
         </Typography>
         <Typography
@@ -75,17 +64,35 @@ export default function CustomerFeedbackSectionSimple() {
           Real feedback from teams using our product.
         </Typography>
 
-        {/* Responsive Grid */}
-        <Grid container spacing={4} justifyContent="center" mt={2}>
+        {/* Responsive Flexbox */}
+        <Box
+          display="flex"
+          flexWrap="wrap"
+          justifyContent="center"
+          gap={3}
+          mt={4}
+        >
           {SEED.map((t) => (
-            <Grid item xs={12} sm={6} md={4} key={t.id}>
+            <Box
+              key={t.id}
+              flexBasis={{
+                xs: "100%", // موبايل
+                sm: "48%",  // تابلت
+                md: "30%",  // ديسكتوب
+              }}
+              maxWidth={{
+                xs: "100%",
+                sm: "48%",
+                md: "30%",
+              }}
+            >
               <Card
                 sx={{
                   borderRadius: 3,
                   height: "100%",
                   boxShadow: 3,
                   transition: "0.3s",
-                  "&:hover": { boxShadow: 6 },
+                  "&:hover": { boxShadow: 6, transform: "translateY(-5px)" },
                 }}
               >
                 <CardContent>
@@ -111,9 +118,9 @@ export default function CustomerFeedbackSectionSimple() {
                   <Rating value={t.rating} readOnly size="small" />
                 </CardContent>
               </Card>
-            </Grid>
+            </Box>
           ))}
-        </Grid>
+        </Box>
       </Container>
     </Box>
   );
