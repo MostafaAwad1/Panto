@@ -24,9 +24,9 @@ const NavBar = () => {
 
         {/* Cart + Menu */}
         <div className="flex items-center space-x-4">
-          <Link href="/cart">
+       
             <ShoppingCartIcon size={28} className="cursor-pointer hover:text-[#ffa04d]" />
-          </Link>
+    
           {/* Mobile Menu Button */}
           <button 
             className="md:hidden focus:outline-none"
